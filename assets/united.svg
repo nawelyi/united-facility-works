@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="235" height="64" viewBox="0 0 235 64" fill="#10243c" role="img" aria-label="United Facility Works">
+<path d="M1 14 14 20.5V43l13 6.5V64L1 50.5zM59 14 46 20.5V43L33 49.5V64l26-13.5z"/>
+<path fill="#f36b22" d="M1 9.5 30 0l29 9.5-13 6.7L30 11 14 16.2zM19 19l11-3.7L41 19v21l-8 4V25l-3-1-3 1v19l-8-4z"/>
+<g transform="translate(72 6)">
+<path d="M0 0h8v24q0 4 5 4t5-4V0h8v25q0 10-13 10T0 25zM30 0h8l10.5 19V0H56v34h-8L37.5 15v19H30zM61 0h8v34h-8zM73 0h26v7h-9v27h-8V7h-9zM103 0h23v7h-15v6h13v7h-13v7h15v7h-23zM130 0h13q14 0 14 13v8q0 13-14 13h-13zm8 7v20h5q6 0 6-6v-8q0-6-6-6z" fill-rule="evenodd"/>
+<text x="0" y="51.8" textLength="157" lengthAdjust="spacingAndGlyphs" style="font:700 12px Arial, sans-serif;letter-spacing:1.45px">FACILITY WORKS</text></g></svg>
