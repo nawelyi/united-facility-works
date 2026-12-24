@@ -14,10 +14,14 @@ python3 -m http.server 8026 --bind 127.0.0.1
 
 Open <http://127.0.0.1:8026/> or open `index.html` directly.
 
-- Edit `index.html` for company information, credentials and contact details.
-- Edit `app.js` for the service list, gallery, captions, featured images and estimate email.
+- Edit `index.html` for company information, service descriptions, project groups, the Google Maps embed, credentials and contact details.
+- Edit `app.js` for service controls, gallery behavior, captions, featured images and the estimate email.
 - Edit `style.css` for the layout, colors and responsive breakpoints.
 - Keep the relative paths to `assets/` so the site works under the Pages project URL.
+
+## Capability statement
+
+The download is `assets/United-Capability-Statement.pdf`. Keep the company details in the PDF aligned with the site. The editable layout is in `source/statement.html`. Print it to PDF in Chrome using US Letter, no margins, scale 100%, background graphics on, browser headers and footers off. Check the single page before replacing the PDF. The NAICS references describe related work categories. Confirm entity status with SAM.gov for a particular solicitation.
 
 ## Deployment
 

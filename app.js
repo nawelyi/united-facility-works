@@ -3,15 +3,6 @@ const $ = selector => document.querySelector(selector);
 const $$ = selector => Array.from(document.querySelectorAll(selector));
 const asset = file => 'assets/' + file;
 const src = name => asset(name + '.webp');
-const services = [
-  ['Commercial Construction','facade','We coordinate construction and renovations for offices, retail spaces and public facilities. Work ranges from preparing a space for a new tenant to upgrading the exterior of an occupied building.'],
-  ['Industrial & Metal Buildings','steel','We erect steel frames and pre-engineered metal buildings for warehouses, workshops and industrial facilities. Our scope includes insulated wall panels, siding, canopies and building repairs.'],
-  ['Commercial Roofing','roofline','We repair leaks, replace aging roofs and install metal, TPO and modified bitumen systems. Coatings and flashing repairs can also be part of the scope.'],
-  ['Residential Roofing','ridge','We inspect roofs, repair storm damage and replace shingles or metal panels. We can walk you through the options for your home and the warranty that applies to your installation.'],
-  ['Interior Renovations','framing','We reconfigure offices and shared spaces with new partitions, doors, drywall, ceilings and flooring. Our team coordinates painting, trim and finishes through the last walkthrough.'],
-  ['Architectural Sheet Metal','cladding','We install metal wall panels, coping, flashing, soffits and fascia. Gutters and downspouts complete the path that carries water away from the building.'],
-  ['Facility Maintenance','canopy','We help property managers plan preventive maintenance, handle building repairs and coordinate specialty trades for improvements to existing facilities.']
-];
 const images = {
   crew:'Roofing crew preparing the deck along a glass facade.',
   structure:'Steel framing and exterior sheathing at an elevated stairway.',
@@ -39,14 +30,6 @@ const images = {
 };
 const slides = [['crew','Commercial Roofing'],['structure','Commercial Construction'],['standing-seam','Metal Roof Systems']];
 const categories = ['All Work','Commercial','Industrial','Roofing','Interiors'];
-const projects = [
-  ['Structural Steel',2,['steel','structure','warehouse']],
-  ['Metal Roof Systems',3,['silver','standing-seam','peak','roofline']],
-  ['Commercial Exteriors',1,['facade','site','cladding']],
-  ['Metal Buildings & Canopies',2,['building','panels','wall','loading','canopy']],
-  ['Interior Build-Outs',4,['interior','lighting','partitions','framing']],
-  ['Roofing Details',3,['deck','crew','ridge','brick']]
-];
 const nav = $('#nav'), burger = $('#burger'), menu = $('#menu'), menuButton = $('#menuButton');
 function toggleMenu(value) {
   menu.hidden = !value;
@@ -87,19 +70,16 @@ function featured(step) {
 $('.hero .next').onclick=()=>featured(1);
 $('.hero .prev').onclick=()=>featured(-1);
 const serviceSelect=$('select[name="service"]');
-const arrow='<svg aria-hidden="true"><use href="#arrow"/></svg>';
-services.forEach(([title,photo,detail],i)=>{
+const services=$$('.service');
+services.forEach((row,i)=>{
+  const title=row.querySelector('.service-title').textContent;
   serviceSelect.add(new Option(title,title));
   const link = document.createElement('a');
   link.href='#services';link.textContent=title;
   link.onclick=()=>expandService(i);
   menu.append(link);
-  const row=document.createElement('div');row.className='service';
-  row.innerHTML='<button aria-controls="detail-'+i+'"><span>0'+(i+1)+'</span>'+title+'<i aria-hidden="true"></i></button>'+
-    '<div class="details" id="detail-'+i+'"><p>'+detail+'</p><a class="text-link" href="#contact">Request an estimate '+arrow+'</a></div>';
   row.querySelector('button').onclick=()=>expandService(i,true);
   row.querySelector('a').onclick=()=>serviceSelect.value=title;
-  $('#services-list').append(row);
 });
 serviceSelect.add(new Option('Other / Not sure yet','Other / Not sure yet'));
 function expandService(i,toggle=false) {
@@ -110,7 +90,7 @@ function expandService(i,toggle=false) {
     el.querySelector('i').textContent=expanded?'−':'+';
     el.querySelector('.details').hidden=!expanded;
   });
-  const id=services[i][1];
+  const id=services[i].dataset.image;
   $('#service-photo').src=src(id);$('#service-photo').alt=images[id];
 }
 expandService(0);
@@ -131,16 +111,14 @@ function viewWork(title,photos) {
 }
 function filter(category) {
   $$('#filters button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===category)));
-  $('#gallery').replaceChildren();
-  projects.forEach(([title,type,photos])=>{
-    if(category && category!==type) return;
-    const btn=document.createElement('button');
-    btn.className='card';
-    btn.innerHTML='<span class="photo"><img loading="lazy" alt="" src="'+src(photos[0])+'"></span><span class="category">'+categories[type]+' &nbsp; / &nbsp; '+photos.length+' Photos</span><strong>'+title+'<svg aria-hidden="true"><use href="#up"/></svg></strong>';
-    btn.onclick=()=>viewWork(title,photos);
-    $('#gallery').append(btn);
-  });
+  $$('#gallery .card').forEach(card=>{card.hidden=Boolean(category && category!==Number(card.dataset.type))});
 }
+$$('#gallery .card').forEach(card=>{
+  card.onclick=event=>{
+    event.preventDefault();
+    viewWork(card.querySelector('strong').textContent,card.dataset.photos.split(' '));
+  };
+});
 categories.forEach((label,i)=>{
   const button=document.createElement('button');
   button.textContent=label;button.onclick=()=>filter(i);
@@ -165,7 +143,8 @@ function swipe(el,fn){
 }
 swipe(screenEl,d=>{if(activeImages.length)setPhoto(d)});
 swipe($('.hero'),featured);
-$$('[data-watch]').forEach(el=>el.onclick=()=>{
+$$('[data-watch]').forEach(el=>el.onclick=event=>{
+  event.preventDefault();
   activeImages=[];
   $('#viewtitle').textContent='Metal roof installation';
   $('#viewfoot').hidden=true;

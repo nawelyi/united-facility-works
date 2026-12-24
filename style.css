@@ -172,3 +172,86 @@ h1{font-size:12.1vw}.hero-links{gap:16px}.watch,.hero-links .btn{white-space:now
 #slide-name{max-width:82px}.hero-links .btn svg{display:none}.watch span{width:30px;height:30px}
 .proof strong{font-size:10px}.proof span{font-size:9px}.proof a{gap:4px}
 }
+
+/* Corporate and procurement information */
+.tagline{font-size:clamp(17px,1.54vw,24px);font-weight:680;margin-bottom:6px;letter-spacing:-.025em}
+.pitch p{max-width:28em}
+.card{line-height:1.2}
+.qualification,.procurement{display:grid;align-items:start;grid-template-columns: .85fr 1.15fr;gap:7%}
+.intro p,.procurement>div:first-child p{margin:24px 0;max-width:43ch;color:var(--gray);font-size:clamp(16px,1.22vw,20px);line-height:1.65}
+.evidence details{border-top:1px solid var(--line)}
+.evidence details:last-child{border-bottom:1px solid var(--line)}
+.evidence summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;font-weight:700;font-size:clamp(18px,1.42vw,24px);letter-spacing:-.025em;padding:20px 0;line-height:1.3}
+.evidence summary::-webkit-details-marker{display:none}
+.evidence summary>svg{width:29px;height:29px}
+.evidence summary:after{content:"+";font-size:24px;margin-left:auto;font-weight:440}
+.evidence details[open] summary:after{content:"−";color:#bf4907}
+.evidence summary:hover{color:#be4400}
+.evidence details>div{margin:0 0 24px 45px}
+.evidence p{color:var(--gray);margin-bottom:12px}
+.facts a{display:grid;grid-template-columns:1fr auto 18px;gap:14px;align-items:center;line-height:1.5;padding:8px 0}
+.facts strong{font-size:15px;letter-spacing:-.02em;font-weight:620}
+.facts svg{color:#c74d00;width:16px;height:16px}
+.facts a:hover strong{text-decoration:underline}
+#government{position:relative;isolation:isolate;color:white;background:var(--navy) url(assets/structure.webp) 50% 47% / cover}
+#government:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#081c32fa,#081d36e8 44%,#07192ed1)}
+.procurement{grid-template-columns:1.32fr 1fr;align-items:center;padding-block:clamp(62px,6vw,108px);gap:6%}
+.procurement>div:first-child p{color:#e2eaf3;max-width:48ch}
+.procurement h2{font-size:clamp(55px,5vw,89px);max-width:12ch}
+.bid-links{display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin-top:32px}
+.bid-links .btn{gap:12px;padding-inline:20px;font-size:14px}
+.bid-links .btn span{font-size:10px;border:1px solid;padding:2px 4px;border-radius:2px}
+.bid-links .text-link:hover,.codes .text-link:hover{color:#ff9961}
+.codes{border-left:1px solid #ffffff47;padding:10px 0 10px clamp(26px,4vw,78px)}
+.codes h3{font-size:clamp(26px,2.15vw,38px);line-height:1.1}
+.codes dl{display:flex;gap:12%;margin:22px 0;border-block:1px solid #ffffff42;padding-block:18px}
+.codes dt,.classification{font-size:11px;font-weight:700;letter-spacing:.14em;color:#cbd7e7;text-transform:uppercase}
+.codes dd{margin:4px 0 0;font-size:clamp(16px,1.23vw,22px);font-weight:690;letter-spacing:.015em}
+.classification{margin-bottom:10px}
+.codes p{display:flex;gap:14px;margin-block:5px;color:#e5ebf3;font-size:14px}
+.codes b{font-variant-numeric:tabular-nums;color:white}
+.codes .text-link{margin-top:24px}
+.contact-info .directions{display:inline-flex;margin-top:14px;font-size:14px;letter-spacing:0;gap:10px}
+.office-map{display:block;width:100%;height:clamp(215px,17vw,280px);margin-top:20px;background:#e0e5ec;border:1px solid var(--line)}
+@media(max-width:1370px){nav{gap:18px}.top{gap:16px}.actions{gap:16px}}
+@media(max-width:1150px){.call span{display:none}.call{padding:8px}.actions{gap:10px}}
+@media(max-width:1010px){.call{display:none}.top{font-size:12px}.actions .btn{font-size:12px}nav{gap:16px}.facts a{gap:6px}.facts strong{font-size:14px}}
+@media(max-width:920px){
+  .qualification,.procurement{grid-template-columns:1fr;gap:36px}
+  .intro h2 br{display:none}.intro h2 br:after{content:" "}
+  .intro p,.procurement>div:first-child p{max-width:56ch}
+  .codes{border:0;padding:0}.codes dl{gap:60px}
+  .procurement h2{max-width:none}.office-map{height:260px}
+  #contact .split{gap:44px}
+}
+@media(max-width:650px){
+  .tagline{font-size:16px;margin-bottom:6px}
+  .pitch p{max-width:33em;font-size:14px}
+  .intro h2,.procurement h2{font-size:clamp(36px,9.5vw,52px)}
+  .procurement h2{max-width:11ch}
+  .intro p,.procurement>div:first-child p{margin:16px 0 20px;font-size:15px}
+  .intro .text-link{font-size:13px}
+  .evidence summary{font-size:16px;padding:17px 0;gap:10px}
+  .evidence summary>svg{width:23px;height:23px}
+  .evidence details>div{margin:0 0 20px 33px;font-size:14px}
+  .facts a{grid-template-columns:1fr 18px;gap:1px}
+  .facts small{grid-row:2;font-size:12px}.facts svg{grid-column:2;grid-row:1/3}
+  .bid-links{gap:18px;align-items:start;flex-direction:column;margin-top:20px}
+  .codes dl{gap:14%;margin:14px 0}.codes p{font-size:13px;gap:10px}
+  .office-map{height:230px}
+}
+
+.service-title{font-weight:inherit}
+.qual-note{font-size:14px;font-weight:660;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.qual-note svg{width:22px;height:22px}
+#contact .contact-info h2{font-size:clamp(42px,4.15vw,78px)}
+#contact .contact-info a:first-of-type{margin-top:19px}
+#contact address{margin-top:16px}
+#contact .contact-info .directions{margin-top:7px}
+#contact form{align-self:stretch;grid-template-rows:auto auto auto 1fr auto}
+#contact .full:has(textarea){grid-template-rows:auto 1fr}
+.evidence details>div>.text-link:last-child{margin-top:12px}
+@media(max-width:650px){
+ #contact .contact-info h2{font-size:clamp(32px,9.1vw,48px)}
+ #contact form{grid-template-rows:auto}
+}
