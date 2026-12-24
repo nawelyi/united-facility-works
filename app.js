@@ -183,3 +183,46 @@ $('#copy').onclick=async()=>{
     $('#copy').textContent=document.execCommand('copy')?'Copied!':'Text selected — copy manually';
   }
 };
+
+// Use the actual published certificate files as a fallback when JavaScript is unavailable.
+const certificate=$('#certificate');
+const documents=Array.from($$('.document-card'));
+const paper=$('.paper-view'),scan=$('.paper-view img'),zoom=$('#certificate .zoom');
+let currentDocument=0;
+function magnify(on,point){
+  const r=scan.getBoundingClientRect();
+  const scale=Math.min(r.width/scan.naturalWidth,r.height/scan.naturalHeight);
+  const ratio=(v,mid,extent)=>Math.max(0,Math.min(1,.5+(v-mid)/extent));
+  const x=point?ratio(point.clientX,r.left+r.width/2,scan.naturalWidth*scale):.5;
+  const y=point?ratio(point.clientY,r.top+r.height/2,scan.naturalHeight*scale):.5;
+  paper.classList.toggle('enlarged',on);
+  zoom.textContent=on?'Fit to screen':'Zoom in +';
+  zoom.setAttribute('aria-pressed',String(on));
+  paper.scrollLeft=on?scan.offsetWidth*x-paper.clientWidth/2:0;
+  paper.scrollTop=on?scan.offsetHeight*y-paper.clientHeight/2:0;
+}
+function showDocument(number){
+  currentDocument=(number+documents.length)%documents.length;
+  const card=documents[currentDocument];
+  const title=card.querySelector('strong').textContent;
+  $('#document-title').textContent=title;
+  $('#document-note').textContent=card.dataset.description;
+  $('#certificate .position').textContent=(currentDocument+1)+' / '+documents.length;
+  scan.alt=title+' — '+card.dataset.description;
+  scan.src=card.href;
+  magnify(false);
+}
+documents.forEach((card,i)=>card.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();showDocument(i);certificate.showModal();
+}));
+$('#certificate .prev').onclick=()=>showDocument(currentDocument-1);
+$('#certificate .next').onclick=()=>showDocument(currentDocument+1);
+zoom.onclick=()=>magnify(!paper.classList.contains('enlarged'));
+paper.onclick=e=>magnify(!paper.classList.contains('enlarged'),e);
+certificate.onkeydown=e=>{
+  if(paper.classList.contains('enlarged'))return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();showDocument(currentDocument+(e.key==='ArrowLeft'?-1:1));
+  }
+};
