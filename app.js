@@ -111,7 +111,7 @@ function viewWork(title,photos) {
 }
 function filter(category) {
   $$('#filters button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===category)));
-  $$('#gallery .card').forEach(card=>{card.hidden=Boolean(category && category!==Number(card.dataset.type))});
+  $$('#gallery > [data-type]').forEach(card=>{card.hidden=Boolean(category && category!==Number(card.dataset.type))});
 }
 $$('#gallery .card').forEach(card=>{
   card.onclick=event=>{
@@ -146,14 +146,31 @@ swipe($('.hero'),featured);
 $$('[data-watch]').forEach(el=>el.onclick=event=>{
   event.preventDefault();
   activeImages=[];
-  $('#viewtitle').textContent='Metal roof installation';
+  const story=el.dataset.watch==='story';
+  viewer.classList.toggle('story-player',story);
+  $('#viewtitle').textContent=story?'United Facility Works':'Metal roof installation';
+  $('#story-estimate').hidden=!story;
   $('#viewfoot').hidden=true;
   const video=document.createElement('video');
-  video.controls=true;video.playsInline=true;video.poster=src('field');video.src=el.href;
-  video.setAttribute('aria-label','A roofer guides a powered tool along a metal roof seam. Metal taps and the tool motor are audible. No dialogue.');
-  screenEl.replaceChildren(video);viewer.showModal();video.play().catch(()=>{});
+  video.controls=true;
+  video.playsInline=true;
+  video.poster=src(story?'united-story':'field');
+  video.src=el.href;
+  video.setAttribute('aria-label',story?'Our story in 30 seconds, narrated in English with on-screen captions.':'A roofer guides a powered tool along a metal roof seam. Metal taps and the tool motor are audible. No dialogue.');
+  if(story) video.setAttribute('aria-describedby','story-transcript');
+  screenEl.replaceChildren(video);
+  viewer.showModal();
+  video.play().catch(()=>{
+    if(video.isConnected && viewer.open) video.focus();
+  });
 });
-viewer.onclose=()=>{screenEl.querySelector('video')?.pause();screenEl.replaceChildren()};
+$('#story-estimate').onclick=()=>viewer.close();
+viewer.onclose=()=>{
+  screenEl.querySelector('video')?.pause();
+  screenEl.replaceChildren();
+  viewer.classList.remove('story-player');
+  $('#story-estimate').hidden=true;
+};
 $$('dialog').forEach(d=>{
   d.querySelector('.exit').onclick=()=>d.close();
   d.addEventListener('click',e=>{

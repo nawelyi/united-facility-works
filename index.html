@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#102139">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="assets/ufw-icon.png">
-<link rel="stylesheet" href="style.css?v=gov2">
+<link rel="stylesheet" href="style.css?v=story1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"GeneralContractor","name":"United Facility Works LLC","telephone":"+13375809519","email":"kyle@unitedfacilityworks.com","foundingDate":"2022","address":{"@type":"PostalAddress","streetAddress":"2010 S Burnside Ave, Suite B","addressLocality":"Gonzales","addressRegion":"LA","postalCode":"70737","addressCountry":"US"},"sameAs":["https://www.bbb.org/us/la/gonzales/profile/roofing-contractors/united-facility-works-0835-90035002"]}</script>
 <noscript><style>#burger,#estimate,.service-nav button,.slidebar,#filters,.service button i{display:none!important}.service button{cursor:default}.service-nav>a{display:flex;align-items:center;height:100%}@media(max-width:920px){header{position:relative}#nav{display:flex;position:static;gap:10px 16px;flex-wrap:wrap;padding:8px 0 14px;box-shadow:none;order:3;width:100%}.top{height:auto;flex-wrap:wrap;padding-top:6px}#nav>a,#nav .service-nav{width:auto;padding:0;border:0;font-size:13px}}</style></noscript>
 </head>
@@ -45,7 +45,10 @@
 <div class="tagline">Building. Maintaining. Solving.</div>
 <p>Commercial construction, metal buildings, roofing and facility maintenance in Louisiana.</p>
 <div class="hero-links"><a href="#projects" class="btn">Explore Our Work <svg><use href="#arrow"/></svg></a>
-<a class="watch" href="assets/field.mp4?v=sound1" data-watch><span><svg><use href="#play"/></svg></span>Watch Field Video</a></div>
+<a class="watch" id="our-story" href="assets/united-story.mp4" data-watch="story" aria-haspopup="dialog">
+<span><svg aria-hidden="true"><use href="#play"/></svg></span>
+<div>Watch Our Story<small><svg viewBox="0 0 34 14" aria-hidden="true"><path d="M1 6v2m4-4v6m4-9v12m4-8v4m4-6v8m4-9v10m4-7v4m4-6v8m4-5v2"/></svg>0:30</small></div>
+</a></div>
 </div>
 <div class="slidebar">
 <div class="counter"><b id="slide-num">01</b><span class="track"><i></i></span>03</div>
@@ -101,7 +104,10 @@
 <div class="project-head"><h2>Selected work<span>.</span></h2><div id="filters" aria-label="Filter work" role="group"></div></div>
 <div id="gallery">
 <a class="card" href="assets/steel.webp" data-type="2" data-photos="steel structure warehouse"><span class="photo"><img loading="lazy" alt="Steel columns being set around a concrete slab." src="assets/steel.webp"></span><span class="category">Industrial &nbsp; / &nbsp; 3 Photos</span><strong>Structural Steel<svg aria-hidden="true"><use href="#up"/></svg></strong></a>
-<a class="card" href="assets/silver.webp" data-type="3" data-photos="silver standing-seam peak roofline"><span class="photo"><img loading="lazy" alt="A silver metal roof meets a raised wall section." src="assets/silver.webp"></span><span class="category">Roofing &nbsp; / &nbsp; 4 Photos</span><strong>Metal Roof Systems<svg aria-hidden="true"><use href="#up"/></svg></strong></a>
+<div class="roof-project" data-type="3">
+<a class="card" href="assets/silver.webp" data-photos="silver standing-seam peak roofline"><span class="photo"><img loading="lazy" alt="A silver metal roof meets a raised wall section." src="assets/silver.webp"></span><span class="category">Roofing &nbsp; / &nbsp; 4 Photos</span><strong>Metal Roof Systems<svg aria-hidden="true"><use href="#up"/></svg></strong></a>
+<a class="field-link" href="assets/field.mp4?v=sound1" data-watch="field" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#play"/></svg>Watch Field Video <small>0:13</small></a>
+</div>
 <a class="card" href="assets/facade.webp" data-type="1" data-photos="facade site cladding"><span class="photo"><img loading="lazy" alt="A boom lift gives the crew access to the upper metal facade." src="assets/facade.webp"></span><span class="category">Commercial &nbsp; / &nbsp; 3 Photos</span><strong>Commercial Exteriors<svg aria-hidden="true"><use href="#up"/></svg></strong></a>
 <a class="card" href="assets/building.webp" data-type="2" data-photos="building panels wall loading canopy"><span class="photo"><img loading="lazy" alt="Crew members working along the roof of a metal building." src="assets/building.webp"></span><span class="category">Industrial &nbsp; / &nbsp; 5 Photos</span><strong>Metal Buildings &amp; Canopies<svg aria-hidden="true"><use href="#up"/></svg></strong></a>
 <a class="card" href="assets/interior.webp" data-type="4" data-photos="interior lighting partitions framing"><span class="photo"><img loading="lazy" alt="A lift and tools in a work bay during interior installation." src="assets/interior.webp"></span><span class="category">Interiors &nbsp; / &nbsp; 4 Photos</span><strong>Interior Build-Outs<svg aria-hidden="true"><use href="#up"/></svg></strong></a>
@@ -223,10 +229,12 @@
 </dialog>
 <dialog id="viewer" aria-labelledby="viewtitle"><div class="dialogtop"><h3 id="viewtitle">Field video</h3><button class="exit" aria-label="Close viewer"><svg><use href="#close"/></svg></button></div>
 <div id="screen"></div><div id="viewfoot"><span id="description" aria-live="polite"></span><div class="controls"><span id="count"></span><button class="square prev" aria-label="Previous photo"><svg><use href="#arrow"/></svg></button><button class="square next" aria-label="Next photo"><svg><use href="#arrow"/></svg></button></div></div>
+<a id="story-estimate" class="btn" href="#contact" hidden>Request an Estimate <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<p id="story-transcript" hidden>Hear that? [Metal roofing tool whirs.] That’s the sound of a Louisiana roof coming together. At United Facility Works, we build from the ground up. We raise steel frames, build industrial warehouses, and turn open spaces into offices ready for business. Need a new roof on your home? We do that, too. Built on integrity. Driven by quality. Call United Facility Works in Gonzales, Louisiana, for an estimate today. (337) 580-9519.</p>
 </dialog>
 <dialog id="review" aria-labelledby="reviewtitle"><div class="dialogtop"><h3 id="reviewtitle">Review your request</h3><button class="exit" aria-label="Close preview"><svg><use href="#close"/></svg></button></div>
 <p>To <strong>kyle@unitedfacilityworks.com</strong></p><pre></pre>
 <p>Nothing has been sent yet. Open your email app to send, or copy the request into your preferred email service.</p>
 <div class="send"><a id="compose" class="btn">Open Email App <svg><use href="#up"/></svg></a><button id="copy" aria-live="polite">Copy Request</button></div></dialog>
-<script src="app.js?v=sound1"></script>
+<script src="app.js?v=story1"></script>
 </body></html>
