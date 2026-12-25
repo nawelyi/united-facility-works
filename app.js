@@ -149,8 +149,8 @@ $$('[data-watch]').forEach(el=>el.onclick=event=>{
   $('#viewtitle').textContent='Metal roof installation';
   $('#viewfoot').hidden=true;
   const video=document.createElement('video');
-  video.controls=true;video.playsInline=true;video.poster=src('field');video.src=asset('field.mp4');
-  video.setAttribute('aria-label','A roofer guides a powered tool along a metal roof seam. No dialogue.');
+  video.controls=true;video.playsInline=true;video.poster=src('field');video.src=el.href;
+  video.setAttribute('aria-label','A roofer guides a powered tool along a metal roof seam. Metal taps and the tool motor are audible. No dialogue.');
   screenEl.replaceChildren(video);viewer.showModal();video.play().catch(()=>{});
 });
 viewer.onclose=()=>{screenEl.querySelector('video')?.pause();screenEl.replaceChildren()};
