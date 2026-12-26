@@ -73,7 +73,6 @@ const serviceSelect=$('select[name="service"]');
 const services=$$('.service');
 services.forEach((row,i)=>{
   const title=row.querySelector('.service-title').textContent;
-  serviceSelect.add(new Option(title,title));
   const link = document.createElement('a');
   link.href='#services';link.textContent=title;
   link.onclick=()=>expandService(i);
@@ -81,7 +80,6 @@ services.forEach((row,i)=>{
   row.querySelector('button').onclick=()=>expandService(i,true);
   row.querySelector('a').onclick=()=>serviceSelect.value=title;
 });
-serviceSelect.add(new Option('Other / Not sure yet','Other / Not sure yet'));
 function expandService(i,toggle=false) {
   const current=$('#detail-'+i), collapse=toggle && !current.hidden;
   $$('.service').forEach((el,j)=>{
